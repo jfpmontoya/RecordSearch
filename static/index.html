@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RecordSearch</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23111'/><circle cx='50' cy='50' r='26' fill='none' stroke='%23667' stroke-width='2'/><circle cx='50' cy='50' r='12' fill='%23c33'/></svg>">
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+
+  <div id="setup-view" class="auth-view hidden">
+    <div class="auth-card">
+      <div class="logo">&#9635;</div>
+      <h1>Welcome to RecordSearch</h1>
+      <p class="muted">Set the admin password for your catalog. You'll use it to sign in.</p>
+      <form id="setup-form">
+        <input type="password" id="setup-password" placeholder="Password (min 8 characters)" required minlength="8" autocomplete="new-password">
+        <input type="password" id="setup-password2" placeholder="Repeat password" required autocomplete="new-password">
+        <button type="submit" class="btn primary">Create catalog</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="login-view" class="auth-view hidden">
+    <div class="auth-card">
+      <div class="logo">&#9635;</div>
+      <h1>RecordSearch</h1>
+      <p class="muted">Sign in to your catalog</p>
+      <form id="login-form">
+        <input type="password" id="login-password" placeholder="Password" required autocomplete="current-password">
+        <button type="submit" class="btn primary">Sign in</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="app-view" class="hidden">
+    <nav class="topbar">
+      <div class="brand">&#9635; RecordSearch <span id="lock-badge" class="lock-badge hidden">LOCKED</span></div>
+      <div class="nav-links">
+        <a href="#/catalog" data-nav="catalog">Catalog</a>
+        <a href="#/scan" data-nav="scan">Scan</a>
+        <a href="#/settings" data-nav="settings">Settings</a>
+        <a href="#" id="logout-link">Sign out</a>
+      </div>
+    </nav>
+    <main id="main"></main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
