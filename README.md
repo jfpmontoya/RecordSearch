@@ -21,6 +21,8 @@ password-protected session.
   put in **read-only lock mode**; every create/edit/delete/refresh snapshots
   the database to `data/backups/` first (25 rolling snapshots kept).
 - **Export** — download the full catalog as JSON or CSV anytime.
+- **Installable on your phone** — PWA with home-screen icon, full-screen
+  standalone mode, and offline app shell. See below.
 
 ## Quick start
 
@@ -49,6 +51,43 @@ but value estimates are disabled.
 docker build -t recordsearch .
 docker run -p 8000:8000 -v recordsearch-data:/app/data --env-file .env recordsearch
 ```
+
+## Use it from your phone (install as an app)
+
+RecordSearch is a PWA: open it in your phone's browser once and tap
+**Add to Home Screen**, and it launches full-screen with its own icon like a
+native app (the catalog shell even opens offline; data itself stays on the
+server).
+
+Phone browsers only expose the camera on **HTTPS** (not plain HTTP), so run the
+server with its built-in self-signed TLS while on your home Wi-Fi:
+
+```bash
+HOST=0.0.0.0 PORT=8000 TLS_SELFSIGNED=1 RECORDSEARCH_SECURE_COOKIES=1 python run.py
+```
+
+(Or set these in `.env`.) Then:
+
+1. Find your computer's LAN IP (`ip addr` / `ipconfig`) — e.g. `192.168.1.20`.
+2. On the phone, open `https://192.168.1.20:8000`. The first visit shows a
+   certificate warning — that's expected for the self-signed cert; choose
+   *Advanced → Proceed*.
+3. Sign in, then **Add to Home Screen**:
+   - *iOS Safari*: Share sheet → **Add to Home Screen**
+   - *Android Chrome*: **⋮ → Install app / Add to Home screen**
+4. Launch it from the home screen icon — full screen, rear camera works.
+
+> Both devices must be on the same network. For access away from home,
+> prefer [Tailscale](https://tailscale.com) (free): install it on the server
+> and phone, then open `https://<server-tailscale-name>:8000` anywhere.
+> Avoid port-forwarding the app to the public internet.
+
+### Bringing your own certificate
+
+For a trusted cert instead of the self-signed warning, point
+`TLS_CERTFILE` / `TLS_KEYFILE` at any PEM pair (e.g. from mkcert or Let's
+Encrypt), or terminate TLS at a reverse proxy (Caddy/nginx) and keep uvicorn on
+plain HTTP behind it.
 
 ## Remote access
 
