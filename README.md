@@ -1,11 +1,25 @@
 # RecordSearch
 
-A private, self-hosted web app for cataloging your vinyl records: photograph a
-record or its sleeve with your phone or webcam, match it against Discogs, and
-get an estimated market value. Everything lives in your own storage behind a
-password-protected session.
+A private vinyl catalog: photograph a record or its sleeve with your phone,
+match it against Discogs, and get an estimated market value.
 
-## Features
+Two editions are included:
+
+| | **Phone edition** (`docs/`) | **Server edition** (this app) |
+| --- | --- | --- |
+| Runs on | Your phone only (PWA, IndexedDB) | Any computer (FastAPI + SQLite) |
+| Setup | None — open the URL, install | Python + `pip install` |
+| Photos & data stored | In the phone's browser storage | On the computer, in `data/` |
+| Discogs | Direct from the phone (CORS-supported) | Server-side, token in `.env` |
+| Collection sync | One-tap "Add to Discogs collection" | Value lookups + Discogs links |
+
+**Phone edition:** live at `https://jfpmontoya.github.io/RecordSearch/` once
+GitHub Pages is enabled (Settings → Pages → *Deploy from branch* → `main` →
+`/docs`). Open it on the phone, sign in with your Discogs username + token
+(stored only on the phone), then *Add to Home Screen* for the app icon.
+Export JSON/CSV from Settings for backups.
+
+## Features (server edition)
 
 - **Camera capture** — snap the sleeve or record label straight from the browser
   (rear camera on phones), or upload existing photos. Images are deduplicated
